@@ -4,8 +4,7 @@ import { NavLink } from 'react-router'
 const Home = () => {
   return (
     <div>
-        <h1>HOME PAGE</h1>
-        <NavLink to="/about">GO TO ABOUT PAGE</NavLink>
+      <h1 className='p-5 '>Ini adalah halaman Home</h1>
     </div>
   )
 }

@@ -15,12 +15,20 @@ const router = createBrowserRouter([
         },
       },
       {
-        path: 'about',
+        path: '/about',
         lazy: async () => {
           const module = await import('../pages/About.jsx')
           return { Component: module.default }
         },
       },
+      {
+        path: '/register',
+        lazy: async () => {
+          const module = await import('../register/Register.jsx')
+          return { Component: module.default }
+        },
+      },
+
     ],
   },
 ])
