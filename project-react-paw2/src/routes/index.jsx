@@ -1,7 +1,7 @@
 
 import { createBrowserRouter } from 'react-router'
 import PublicLayout from '../layouts/PublicLayouts'
-
+ 
 const router = createBrowserRouter([
   {
     path: '/',
