@@ -1,36 +1,41 @@
+import { createBrowserRouter } from "react-router";
+import PublicLayout from "../layouts/PublicLayouts";
 
-import { createBrowserRouter } from 'react-router'
-import PublicLayout from '../layouts/PublicLayouts'
- 
 const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     Component: PublicLayout,
     children: [
       {
         index: true,
         lazy: async () => {
-          const module = await import('../pages/Home.jsx')
-          return { Component: module.default }
+          const module = await import("../pages/Home.jsx");
+          return { Component: module.default };
         },
       },
       {
-        path: '/about',
+        path: "/about",
         lazy: async () => {
-          const module = await import('../pages/About.jsx')
-          return { Component: module.default }
+          const module = await import("../pages/About.jsx");
+          return { Component: module.default };
         },
       },
       {
-        path: '/register',
+        path: "/register",
         lazy: async () => {
-          const module = await import('../register/Register.jsx')
-          return { Component: module.default }
+          const module = await import("../register/Register.jsx");
+          return { Component: module.default };
         },
       },
-
+      {
+        path: "/login",
+        lazy: async () => {
+          const module = await import("../login/Login.jsx");
+          return { Component: module.default };
+        },
+      },
     ],
   },
-])
+]);
 
-export default router
+export default router;

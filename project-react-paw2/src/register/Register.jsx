@@ -1,52 +1,54 @@
-import {zodResolver} from "@hookform/resolvers/zod";
-import React from "react";
+import React, { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import registerSchema from "./schemas/Register-schema";
 
 const Register = () => {
+  const [isSubmit, setISubmit] = useState(false);
 
-  const {register,
+  const {
+    register,
     handleSubmit,
-    formState: {errors},
-    } = useForm({
-      resolver: zodResolver(registerSchema)
-    })
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(registerSchema),
+  });
+
+  const onSubmit = async (data) => {
+    setISubmit(true);
+    console.log(data);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    setISubmit(false);
+  };
 
   return (
-    <div className="flex w-full items-center justify-center">
-      <div className="card card-border card-md  bg-white min-w-1.5 ">
+    <div className="flex w-full items-center justify-center m-5">
+      <div className="card card-border card-md bg-white min-w-1.5">
         <div className="card-body">
-          <h2 className="card-title">Ini adalah halaman register</h2>
-          <p>Silahkan Lengkapi Form Dibawah ini</p>
-          <form onSubmit={handleSubmit(console.log)}className="space-y-3">
-            <label className="floating-label ">
-              <span>Full Name</span>
-              <input
-                type="text"
-                placeholder="Full Name"
-                className="input input-md"
-                {...register('username')}
-              />
+          <h2 className="card-title">Ini adalah halaman pendaftaran</h2>
+
+          <p>Isi Form Pendaftaran Dibawah ini</p>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
+            <label className="floating-label flex flex-col">
+              <span>Username</span>
+              <input type="text" placeholder="Username" className="input input-md" {...register("username")} />
+              {errors.username && <p className="text-rose-500">{errors.username.message}</p>}
             </label>
-            <label className="floating-label ">
+            <label className="floating-label flex flex-col">
               <span>Email</span>
-              <input
-                type="text"
-                placeholder="Email"
-                className="input input-md"
-                
-              />
+              <input type="email" placeholder="Email" className="input input-md" {...register("email")} />
+              {errors.email && <p className="text-rose-500">{errors.email.message}</p>}
             </label>
-            <label className="floating-label ">
+            <label className="floating-label flex flex-col">
               <span>Password</span>
-              <input
-                type="text"
-                placeholder="Password"
-                className="input input-md"
-              />
+              <input type="password" placeholder="Password" className="input input-md" {...register("password")} />
+              {errors.password && <p className="text-rose-500">{errors.password.message}</p>}
             </label>
-            <button type= "submit" className="flex btn btn-primary">
-              Buat Akun
+            <button type="submit" className="flex btn btn-primary" disabled={isSubmit}>
+              {isSubmit ? <span className="loading loading-spinner loading-xs"></span> : "Buat Akun"}
+            </button>
+            <button type="reset" className="flex btn btn-secondary">
+              Reset
             </button>
           </form>
         </div>
